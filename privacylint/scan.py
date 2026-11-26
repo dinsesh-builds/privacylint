@@ -35,7 +35,12 @@ SENSITIVE_NAMES = [
 ]
 
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build"}
-TEXT_SUFFIXES = {".py", ".js", ".ts", ".html", ".css", ".json", ".yml", ".yaml", ".md", ".txt", ".toml", ".env", ".ini", ".cfg"}
+TEXT_SUFFIXES = {
+    ".py", ".js", ".ts", ".jsx", ".tsx", ".html", ".css", ".scss", ".json",
+    ".yml", ".yaml", ".md", ".txt", ".toml", ".env", ".ini", ".cfg",
+    ".sh", ".ps1", ".bat", ".tf", ".xml", ".properties", ".conf", ".sql",
+    ".java", ".go", ".rs", ".php", ".rb", ".c", ".cpp", ".h",
+}
 MAX_FILE_BYTES = 2 * 1024 * 1024
 
 
@@ -72,11 +77,12 @@ def scan_git(path):
     return findings
 
 
-def scan_path(path):
+def scan_path(path, exclude=()):
     root = Path(path).resolve()
     if not root.exists() or not root.is_dir():
         raise ValueError("Give an existing folder")
 
+    excluded = tuple(exclude or ())
     findings = []
     files_scanned = 0
 
@@ -86,6 +92,8 @@ def scan_path(path):
         if any(part in SKIP_DIRS for part in file_path.parts):
             continue
         relative = file_path.relative_to(root).as_posix()
+        if excluded and any(term in relative for term in excluded):
+            continue
 
         for name, severity, advice in SENSITIVE_NAMES:
             if file_path.name == name or file_path.name.endswith(".pem"):

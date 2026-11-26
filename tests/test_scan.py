@@ -27,6 +27,12 @@ class ScanTests(unittest.TestCase):
             self.assertIn("open CORS", kinds)
             self.assertIn("analytics", kinds)
 
+    def test_exclude_skips_matching_paths(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "app.py").write_text("allow_origins=['*']\n", encoding="utf-8")
+            report = scan_path(folder, exclude=("app.py",))
+            self.assertFalse(any(f["severity"] == "medium" for f in report["findings"]))
+
     def test_env_file_is_flagged(self):
         with tempfile.TemporaryDirectory() as folder:
             Path(folder, ".env").write_text("A=1\n", encoding="utf-8")

@@ -56,6 +56,20 @@ JSON output:
 privacylint . --json
 ```
 
+Skip paths you know about with `--exclude`. The value is a comma separated list of path fragments.
+
+```bash
+privacylint . --exclude tests,docs
+```
+
+By default only high severity findings make the command fail. If you want old commit emails to break a build, lower the bar.
+
+```bash
+privacylint . --fail-on medium
+```
+
+This repo scans itself in CI with `--exclude tests,README.md`. Both contain example patterns that would otherwise flag themselves.
+
 ## Limits
 
 This is a pattern scan. It will miss secrets with unusual shapes and it can flag harmless text that looks like a key. A clean report says nothing about commits you did not scan, and it will not undo a leak that already happened.
@@ -70,7 +84,7 @@ If a real secret turns up, rotate it first. Deleting the line comes after.
 python -m unittest discover -s tests
 ```
 
-Four tests. One finds a token and checks the report does not echo it. One covers open CORS and analytics. One checks a committed `.env`. One makes sure noreply commits stay quiet.
+Five tests. One finds a token and checks the report does not echo it. One covers open CORS and analytics. One checks a committed `.env`. One makes sure noreply commits stay quiet. The new one checks that `--exclude` skips a named file.
 
 ## Related
 

@@ -18,3 +18,5 @@ jobs:
         run: pip install -e .
       - name: Test
         run: python -m unittest discover -s tests
+      - name: Scan this repo
+        run: privacylint . --fail-on high --exclude tests,README.md
