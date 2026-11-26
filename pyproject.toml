@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "privacylint"
+version = "0.1.0"
+description = "Scan a folder for privacy and security leaks without printing the secrets"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+privacylint = "privacylint.cli:main"
+
+[tool.setuptools]
+packages = ["privacylint"]

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: PrivacyLint
+type: software
+authors:
+  - name: dinsesh-builds
+repository-code: https://github.com/dinsesh-builds/privacylint
+license: MIT
+keywords:
+  - privacy
+  - security
+  - git
+  - secrets
+  - cli

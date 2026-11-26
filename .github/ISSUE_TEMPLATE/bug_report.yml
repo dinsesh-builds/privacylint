@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a missed finding or a false positive
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste real secrets or private data. A made up line that reproduces the problem is fine.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Expected finding, actual finding, and the report you saw.
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: File type and pattern involved
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Reproducing line with values replaced
