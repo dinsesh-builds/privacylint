@@ -4,6 +4,10 @@ I wrote this after finding old email addresses in my own commit history. GitHub 
 
 PrivacyLint looks at a folder and prints what it finds. It never prints the secret itself. Just the file, the line and what to do about it.
 
+![PrivacyLint scanning its own repo](docs/cli-output.png)
+
+![Animated PrivacyLint output](docs/demo.svg)
+
 ## Try it
 
 ```bash
@@ -19,8 +23,8 @@ I ran it on the two projects I finished first:
 
 | Repo | Files scanned | Finding |
 | --- | --- | --- |
-| asl-sign-language | 16 | 2 commits with a non noreply author email |
-| exam-reminder-ai | 12 | 3 commits with a non noreply author email |
+| asl-sign-language | 17 | 2 commits with a non noreply author email |
+| exam-reminder-ai | 13 | 3 commits with a non noreply author email |
 
 No secrets, no open CORS, no tracking scripts in the working files. The old commit emails are still there. GitHub masks them on the web, and new commits use the noreply address, but history keeps what it keeps.
 
@@ -41,7 +45,7 @@ Each finding has a severity, a location and a short instruction.
 ```
 PrivacyLint report
 Path: /some/folder
-Files scanned: 12
+Files scanned: 13
 High: 0  Medium: 1  Low: 0
 [medium] commit email at 3 commits with a non noreply author email (values hidden)
   Enable GitHub email privacy and use the noreply address for new commits.
@@ -69,6 +73,16 @@ privacylint . --fail-on medium
 ```
 
 This repo scans itself in CI with `--exclude tests,README.md`. Both contain example patterns that would otherwise flag themselves.
+
+## Performance
+
+I scanned 1,000 small text files in 0.665 seconds on this machine. The tool makes no network calls. See [SECURITY.md](SECURITY.md).
+
+```bash
+privacylint /path/to/folder --json
+```
+
+Binary files and large files over 2 MB are skipped, so the count is mostly driven by how many text files you have.
 
 ## Limits
 
